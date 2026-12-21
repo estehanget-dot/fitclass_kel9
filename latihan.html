@@ -1,0 +1,352 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Workout - FitClass</title>
+    <link rel="stylesheet" href="stylee.css">
+
+    <style>
+        body {
+            background: #101812;
+            color: white;
+        }
+
+        .online-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .online-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .online-header h1 {
+            color: #39d353;
+            font-size: 32px;
+        }
+
+        .welcome {
+            color: #bbb;
+            margin-top: 10px;
+        }
+
+        .program-box {
+            background: #000000;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .program-box h2 {
+            color: #39d353;
+        }
+
+        .program-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .info-card {
+            background: #690202;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .info-card h3 {
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .workout-list {
+            padding-left: 25px;
+        }
+
+        .workout-list li {
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+
+        .video-section {
+            background: #690202;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+
+        .video-section h2 {
+            color: #000000;
+        }
+
+        .video-section p {
+            margin: 12px 0;
+        }
+
+        .video-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 13px 22px;
+            background: #000000;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .video-link:hover {
+            background: #400202;
+            color: white;
+        }
+
+        .notice {
+            background: #263b2b;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 25px;
+            line-height: 1.7;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 25px 0;
+            color: #39d353;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            background: #1b2b20;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        @media(max-width: 600px) {
+            .online-header h1 {
+                font-size: 25px;
+            }
+
+            .program-box,
+            .video-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="online-container">
+
+        <div class="online-header">
+            <h1>FITCLASS ONLINE WORKOUT</h1>
+            <p class="welcome" id="welcome"></p>
+            <p>Latihan sehat dan menyenangkan bisa dimulai dari rumah!</p>
+        </div>
+
+        <div id="isiProgram">
+
+            <div class="program-box">
+
+                <h2 id="namaPaket">Program Latihan</h2>
+
+                <p id="deskripsi"></p>
+
+                <div class="program-info">
+
+                    <div class="info-card">
+                        <h3 id="durasi">-</h3>
+                        <p>Durasi Latihan</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3 id="tingkat">-</h3>
+                        <p>Tingkat Kesulitan</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3 id="frekuensi">-</h3>
+                        <p>Jadwal Latihan</p>
+                    </div>
+
+                </div>
+
+                <h2>Rangkaian Latihan</h2>
+
+                <ul class="workout-list" id="daftarLatihan"></ul>
+
+            </div>
+
+            <div class="video-section">
+
+                <h2>Video Panduan Latihan</h2>
+
+                <p>
+                    Klik tombol di bawah untuk melihat video
+                    latihan sesuai kelas olahraga yang kamu pilih.
+                </p>
+
+                <a href="#" class="video-link"
+                   id="linkVideo"
+                   target="_blank"
+                   rel="noopener">
+                    Mulai Video Latihan
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="notice">
+            <strong>Tips sebelum latihan:</strong>
+            <ul>
+                <li>Siapkan tempat yang nyaman untuk berolahraga.</li>
+                <li>Gunakan pakaian olahraga yang sesuai.</li>
+                <li>Siapkan air minum.</li>
+                <li>Lakukan pemanasan terlebih dahulu.</li>
+                <li>Beristirahat jika merasa lelah atau tidak nyaman.</li>
+            </ul>
+        </div>
+
+        <center>
+            <a href="index.html" class="back-link">
+                ← Kembali ke Beranda
+            </a>
+        </center>
+
+    </div>
+
+    <script>
+
+        const parameter = new URLSearchParams(window.location.search);
+
+        const nama = parameter.get("nama") || "Member FitClass";
+        const paket = parameter.get("paket");
+        const kelas = parameter.get("kelas");
+
+        document.getElementById("welcome").textContent =
+            "Selamat datang, " + nama + "!";
+
+        const program = {
+
+            "Basic Package": {
+                deskripsi:
+                    "Program dasar untuk peserta yang baru memulai olahraga.",
+
+                durasi: "15 Menit",
+                tingkat: "Pemula",
+                frekuensi: "2x Seminggu",
+
+                latihan: [
+                    "Pemanasan selama 3 menit.",
+                    "Squat ringan sebanyak 10 kali.",
+                    "Wall push-up sebanyak 10 kali.",
+                    "Marching di tempat selama 2 menit.",
+                    "Pendinginan selama 3 menit."
+                ]
+            },
+
+            "Standard Package": {
+                deskripsi:
+                    "Program latihan rutin dengan variasi gerakan untuk meningkatkan kebugaran.",
+
+                durasi: "30 Menit",
+                tingkat: "Menengah",
+                frekuensi: "3x Seminggu",
+
+                latihan: [
+                    "Pemanasan selama 5 menit.",
+                    "Squat sebanyak 15 kali.",
+                    "Push-up sesuai kemampuan sebanyak 10 kali.",
+                    "Jumping jack selama 2 menit.",
+                    "Plank selama 20 detik.",
+                    "Pendinginan selama 5 menit."
+                ]
+            },
+
+            "Premium Package": {
+                deskripsi:
+                    "Program latihan lebih lengkap dengan variasi gerakan dan intensitas lebih tinggi.",
+
+                durasi: "45 Menit",
+                tingkat: "Menengah - Lanjut",
+                frekuensi: "5x Seminggu",
+
+                latihan: [
+                    "Pemanasan dinamis selama 7 menit.",
+                    "Squat sebanyak 20 kali.",
+                    "Lunges sebanyak 12 kali setiap kaki.",
+                    "Push-up sesuai kemampuan sebanyak 15 kali.",
+                    "Plank selama 30 detik.",
+                    "Mountain climber selama 1 menit.",
+                    "Latihan kardio selama 10 menit.",
+                    "Pendinginan selama 5 menit."
+                ]
+            }
+
+        };
+
+        const data = program[paket];
+
+        if (data && kelas) {
+
+            document.getElementById("namaPaket").textContent =
+                paket + " - " + kelas;
+
+            document.getElementById("deskripsi").textContent =
+                data.deskripsi;
+
+            document.getElementById("durasi").textContent =
+                data.durasi;
+
+            document.getElementById("tingkat").textContent =
+                data.tingkat;
+
+            document.getElementById("frekuensi").textContent =
+                data.frekuensi;
+
+            const daftar =
+                document.getElementById("daftarLatihan");
+
+            data.latihan.forEach(function(item) {
+
+                const li = document.createElement("li");
+
+                li.textContent = item;
+
+                daftar.appendChild(li);
+
+            });
+
+            const pencarian = encodeURIComponent(
+                kelas + " workout tutorial beginner fitness"
+            );
+
+            document.getElementById("linkVideo").href =
+                "https://www.youtube.com/results?search_query=" +
+                pencarian;
+
+        } else {
+
+            document.getElementById("isiProgram").innerHTML = `
+                <div class="empty-message">
+                    <h2>Program Latihan Belum Dipilih</h2>
+                    <p>Silakan daftar terlebih dahulu untuk mendapatkan program latihan.</p>
+                    <a href="daftar.html" class="video-link">
+                        Daftar Kelas Sekarang
+                    </a>
+                </div>
+            `;
+
+        }
+
+    </script>
+
+</body>
+</html>

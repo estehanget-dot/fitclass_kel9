@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Kelas - FitClass</title>
+    <link rel="stylesheet" href="stylee.css">
+
+    <style>
+        body {
+            background: #101812;
+            color: white;
+        }
+
+        .daftar-container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 35px;
+            background: #1b2b20;
+            border-radius: 15px;
+        }
+
+        .daftar-container h2 {
+            text-align: center;
+            color: #39d353;
+            margin-bottom: 10px;
+        }
+
+        .daftar-container p {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .daftar-container label {
+            display: block;
+            margin: 15px 0 7px;
+        }
+
+        .daftar-container input,
+        .daftar-container select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #39d353;
+            border-radius: 7px;
+            background: white;
+            color: #222;
+            box-sizing: border-box;
+        }
+
+        .daftar-container button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            background: #39d353;
+            color: #102016;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .daftar-container button:hover {
+            background: #28a745;
+            color: white;
+        }
+
+        .kembali {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #39d353;
+            text-decoration: none;
+        }
+
+        #infoMetode {
+            margin-top: 12px;
+            color: #39d353;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 600px) {
+            .daftar-container {
+                margin: 25px 15px;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="daftar-container">
+
+        <h2>Formulir Pendaftaran</h2>
+        <p>Daftarkan dirimu dan mulai perjalanan sehat bersama FitClass!</p>
+
+        <form id="formDaftar">
+
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+
+            <label for="telepon">Nomor Telepon</label>
+            <input type="tel" id="telepon" placeholder="Masukkan nomor telepon" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Masukkan email" required>
+
+            <label for="kelas">Pilih Kelas Olahraga</label>
+            <select id="kelas" required>
+                <option value="">-- Pilih Kelas --</option>
+                <option value="Fitness">Fitness</option>
+                <option value="Yoga">Yoga</option>
+                <option value="Zumba">Zumba</option>
+                <option value="Cardio">Cardio</option>
+            </select>
+
+            <label for="paket">Pilih Paket</label>
+            <select id="paket" required>
+                <option value="">-- Pilih Paket --</option>
+                <option value="Basic Package">Basic Package</option>
+                <option value="Standard Package">Standard Package</option>
+                <option value="Premium Package">Premium Package</option>
+            </select>
+
+            <label for="metode">Pilih Metode Latihan</label>
+            <select id="metode" required>
+                <option value="">-- Pilih Metode --</option>
+                <option value="Offline">Offline (Datang ke Gym)</option>
+                <option value="Online">Online (Latihan dari Rumah)</option>
+            </select>
+
+            <div id="infoMetode"></div>
+
+            <button type="submit">Kirim Pendaftaran</button>
+
+        </form>
+
+        <a href="index.html" class="kembali">Kembali ke Beranda</a>
+
+    </div>
+
+    <script>
+        const formDaftar = document.getElementById("formDaftar");
+        const metode = document.getElementById("metode");
+        const infoMetode = document.getElementById("infoMetode");
+
+        metode.addEventListener("change", function() {
+
+            if (this.value === "Offline") {
+                infoMetode.textContent =
+                    "Kamu akan mengikuti latihan secara langsung di gym FitClass.";
+
+            } else if (this.value === "Online") {
+                infoMetode.textContent =
+                    "Kamu akan mengikuti latihan melalui video dari rumah.";
+
+            } else {
+                infoMetode.textContent = "";
+            }
+
+        });
+
+        formDaftar.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const nama = document.getElementById("nama").value;
+            const kelas = document.getElementById("kelas").value;
+            const paket = document.getElementById("paket").value;
+            const metodePilihan = metode.value;
+
+            if (metodePilihan === "Online") {
+
+                alert(
+                    "Pendaftaran berhasil!\n" +
+                    "Selamat datang di FitClass Online, " + nama + "!"
+                );
+
+                window.location.href =
+                    "latihan.html?nama=" + encodeURIComponent(nama) +
+                    "&paket=" + encodeURIComponent(paket) +
+                    "&kelas=" + encodeURIComponent(kelas);
+
+            } else {
+
+                alert(
+                    "Pendaftaran berhasil!\n\n" +
+                    "Nama: " + nama + "\n" +
+                    "Kelas: " + kelas + "\n" +
+                    "Paket: " + paket + "\n" +
+                    "Metode: Offline\n\n" +
+                    "Silakan datang ke gym FitClass."
+                );
+
+                formDaftar.reset();
+                infoMetode.textContent = "";
+
+            }
+        });
+    </script>
+
+</body>
+</html>
